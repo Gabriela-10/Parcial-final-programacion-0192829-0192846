@@ -1,10 +1,18 @@
 package personajes;
 
+import armamento.Arma;
+import armamento.equipo.Armadura;
+import armamento.equipo.Escudo;
+
 public abstract class Personaje {
     private String nombre;
     private int vida;
-    private int vidaMaxima;
+    private final int vidaMaxima;
     private int ataque;
+
+    private Arma arma;
+    private Armadura armadura;
+    private Escudo escudo;
 
     public Personaje(String nombre, int vida, int ataque) {
         this.nombre = nombre;
@@ -13,37 +21,70 @@ public abstract class Personaje {
         this.ataque = ataque;
     }
 
-    // Cada subclase define su tipo
     public abstract String getTipo();
 
-    // Cada subclase puede atacar de forma distinta
-    public abstract void atacar(Personaje objetivo);
+    // Cada clase define qué armas puede usar
+    public abstract boolean puedeUsar(Arma arma);
 
-    public void recibirDanio(int danio) {
+    // ===== Combate =====
+    // Devuelve el daño que realmente recibió el objetivo (útil para imprimir)
+    public int atacar(Personaje objetivo) {
+        int danio = (arma != null) ? arma.calcularDanio(ataque) : ataque;
+        return objetivo.recibirDanio(danio);
+    }
+
+    public int recibirDanio(int danio) {
+        if (escudo != null && escudo.bloquea()) {
+            return 0;   // bloqueó el golpe completo
+        }
+        if (armadura != null) {
+            danio = armadura.reducirDanio(danio);
+        }
         vida = Math.max(0, vida - danio);
+        return danio;
     }
 
     public void curar(int cantidad) {
         vida = Math.min(vidaMaxima, vida + cantidad);
     }
 
-    public boolean estaVivo() {
-        return vida > 0;
+    // Daño que ignora armadura y escudo
+    public int recibirDanioDirecto(int danio) {
+        vida = Math.max(0, vida - danio);
+        return danio;
     }
 
-    // Getters y setters
+    public boolean estaVivo() { return vida > 0; }
+
+    // Llamar al final de cada turno del personaje
+    public void pasarTurno() {
+        if (arma != null) arma.pasarTurno();
+    }
+
+    // ===== Equipo =====
+    public boolean equipar(Arma arma) {
+        if (puedeUsar(arma)) {
+            this.arma = arma;
+            return true;
+        }
+        return false;
+    }
+
+    public void equiparArmadura(Armadura armadura) { 
+        this.armadura = armadura; 
+    }
+    
+    public void equiparEscudo(Escudo escudo) { 
+        this.escudo = escudo; 
+    }
+
+    // ===== Getters =====
     public String getNombre() { 
         return nombre; 
-    }
-    public void setNombre(String nombre) { 
-        this.nombre = nombre; 
     }
 
     public int getVida() { 
         return vida; 
-    }
-    public void setVida(int vida) {
-        this.vida = Math.max(0, Math.min(vida, vidaMaxima));
     }
 
     public int getVidaMaxima() { 
@@ -53,12 +94,26 @@ public abstract class Personaje {
     public int getAtaque() { 
         return ataque; 
     }
+
     public void setAtaque(int ataque) { 
         this.ataque = ataque; 
     }
 
+    public Arma getArma() { 
+        return arma; 
+    }
+
+    public Armadura getArmadura() { 
+        return armadura; 
+    }
+
+    public Escudo getEscudo() { 
+        return escudo; 
+    }
+
     @Override
     public String toString() {
-        return getTipo() + " " + nombre + " [Vida: " + vida + "/" + vidaMaxima + ", Ataque: " + ataque + "]";
+        return getTipo() + " " + nombre + " [Vida: " + vida + "/" + vidaMaxima
+                + ", Ataque: " + ataque + ", Arma: " + (arma != null ? arma.getNombre() : "ninguna") + "]";
     }
 }
