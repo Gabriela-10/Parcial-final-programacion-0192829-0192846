@@ -1,6 +1,9 @@
 package armamento;
 
-public abstract class Arma {
+import java.io.Serializable;
+
+public abstract class Arma implements Serializable {
+    private static final long serialVersionUID = 1L;
     private final String nombre;
     private final int danioBase;
     private final int precio;   // en presión espiritual (0 = arma inicial)

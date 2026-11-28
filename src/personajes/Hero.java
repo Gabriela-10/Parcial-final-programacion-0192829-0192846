@@ -40,6 +40,7 @@ public abstract class Hero extends Personaje {
         while (experiencia >= nivel * 100) {
             experiencia -= nivel * 100;
             nivel++;
+            aumentarVidaMaxima(15);
             setAtaque(getAtaque() + 2);
         }
     }

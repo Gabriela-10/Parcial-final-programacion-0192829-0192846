@@ -3,7 +3,7 @@ package armamento;
 public class Katana extends Espada {
 
     private static final int CARGA_MAXIMA = 100;
-    private static final int CARGA_POR_ATAQUE = 20;
+    private static final int CARGA_POR_ATAQUE = 34;
 
     private final String nombreBankai;
     private final double multiplicador;

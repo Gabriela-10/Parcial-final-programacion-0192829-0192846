@@ -3,11 +3,13 @@ package personajes;
 import armamento.Arma;
 import armamento.equipo.Armadura;
 import armamento.equipo.Escudo;
+import java.io.Serializable;
 
-public abstract class Personaje {
+public abstract class Personaje implements Serializable {
+    private static final long serialVersionUID = 1L;
     private String nombre;
     private int vida;
-    private final int vidaMaxima;
+    private int vidaMaxima;
     private int ataque;
 
     private Arma arma;
@@ -32,6 +34,8 @@ public abstract class Personaje {
         int danio = (arma != null) ? arma.calcularDanio(ataque) : ataque;
         return objetivo.recibirDanio(danio);
     }
+
+    // Devuelve el daño que realmente recibió el objetivo (útil para imprimir)
 
     public int recibirDanio(int danio) {
         if (escudo != null && escudo.bloquea()) {
@@ -87,10 +91,6 @@ public abstract class Personaje {
         return vida; 
     }
 
-    public int getVidaMaxima() { 
-        return vidaMaxima; 
-    }
-
     public int getAtaque() { 
         return ataque; 
     }
@@ -109,6 +109,15 @@ public abstract class Personaje {
 
     public Escudo getEscudo() { 
         return escudo; 
+    }
+
+    public int getVidaMaxima() { 
+        return vidaMaxima; 
+    }
+
+    public void aumentarVidaMaxima(int extra) {
+        vidaMaxima += extra;
+        vida += extra;
     }
 
     @Override

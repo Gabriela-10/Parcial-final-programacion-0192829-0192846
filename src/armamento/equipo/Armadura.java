@@ -1,6 +1,9 @@
 package armamento.equipo;
 
-public class Armadura {
+import java.io.Serializable;
+
+public class Armadura implements Serializable {
+    private static final long serialVersionUID = 1L;
     private final String nombre;
     private final int defensa;   // daño que reduce cada golpe
     private final int precio;

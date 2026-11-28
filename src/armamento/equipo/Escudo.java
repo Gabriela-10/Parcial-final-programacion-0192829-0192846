@@ -1,8 +1,10 @@
 package armamento.equipo;
 
 import java.util.Random;
+import java.io.Serializable;
 
-public class Escudo {
+public class Escudo implements Serializable {
+    private static final long serialVersionUID = 1L;
     private final String nombre;
     private final double probBloqueo;   // 0.0 a 1.0
     private final int precio;

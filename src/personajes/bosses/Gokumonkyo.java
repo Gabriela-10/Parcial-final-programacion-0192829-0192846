@@ -1,5 +1,24 @@
 package personajes.bosses;
 
-public class Gokumonkyo {
-    
+import armamento.*;
+import personajes.*;
+
+public class Gokumonkyo extends Boss {
+    public Gokumonkyo() {
+        super("Gokumonkyo", 450, 30, 400, 350, new Daga("Daga sombría", 14, 0), 4);
+    }
+
+    @Override
+    protected String habilidadEspecial(Personaje objetivo) {
+        int danio = objetivo.recibirDanio((int) (danioNormal() * 1.5));
+        objetivo.setAtaque(Math.max(1, objetivo.getAtaque() - 2));
+        return getNombre() + " usa MALDICIÓN OSCURA: " + danio
+                + " de daño y reduce el ataque de " + objetivo.getNombre();
+    }
+
+    @Override
+    public boolean puedeUsar(Arma arma) { return arma instanceof Daga; }
+
+    @Override
+    public String getTipo() { return "Boss"; }
 }
