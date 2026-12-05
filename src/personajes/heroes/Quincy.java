@@ -10,7 +10,7 @@ public class Quincy extends Hero {
 
     @Override
     public boolean puedeUsar(Arma arma) {
-        return arma instanceof Arco || arma instanceof Daga;
+        return arma instanceof Arco || arma instanceof Arco;
     }
 
     @Override
