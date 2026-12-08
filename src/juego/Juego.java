@@ -22,8 +22,12 @@ public class Juego {
         Hero heroe = partida.getHeroe();
 
         while (true) {
-            System.out.println("\n=== Nivel " + partida.getNivel().getNumero()
-                    + ": " + partida.getNivel().getNombre() + " ===");
+            if (partida.esBatallaFinal()) {
+                System.out.println("\n=== ¡BATALLA FINAL! — " + partida.getNivel().getNombre() + " ===");
+            } else {
+                System.out.println("\n=== Nivel " + partida.getNivel().getNumero()
+                        + ": " + partida.getNivel().getNombre() + " ===");
+            }
 
             Villano enemigo = partida.enemigoActual();
             Combate.Resultado r = combate.pelear(partida);

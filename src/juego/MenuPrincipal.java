@@ -1,5 +1,6 @@
 package juego;
 
+import armamento.*;
 import personajes.Hero;
 import personajes.heroes.*;
 
@@ -27,18 +28,17 @@ public class MenuPrincipal {
         String nombre = entrada.leerLinea();
         if (nombre.isEmpty()) nombre = "Héroe";
 
-        System.out.println("\nElige tu clase:");
-        System.out.println("1. Segador  (katana con bankai)");
-        System.out.println("2. Quincy   (arco)");
-        System.out.println("3. Arrancar (espada)");
-        System.out.println("4. Humano   (daga)");
+        System.out.println("\nElige tu arma:");
+        System.out.println("1. Arco Reishi   (arco, 20% de golpe crítico)");
+        System.out.println("2. Espada de plata (espada, daño constante)");
+        System.out.println("3. Zanpakuto     (katana con bankai)");
 
-        Hero heroe = switch (entrada.leerInt(1, 4)) {
-            case 1 -> new Segador(nombre);
-            case 2 -> new Quincy(nombre);
-            case 3 -> new Arrancar(nombre);
-            default -> new Humano(nombre);
+        Arma arma = switch (entrada.leerInt(1, 3)) {
+            case 1 -> new Arco("Arco Reishi", 12, 0);
+            case 2 -> new Espada("Espada de plata", 22, 0);
+            default -> new Katana("Zanpakuto", 10, 0, "Bankai", 1.6, 3);
         };
+        Hero heroe = new Quincy(nombre, arma);
 
         System.out.println("\n" + heroe);
         juego.jugar(new Partida(heroe));

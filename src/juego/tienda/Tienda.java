@@ -10,11 +10,14 @@ import java.util.function.Supplier;
 public class Tienda {
 
     private final List<Supplier<Arma>> catalogo = Arrays.<Supplier<Arma>>asList(
-        () -> new Espada("Espada de hierro", 10, 100),
-        () -> new Espada("Espada de acero", 16, 220),
-        () -> new Arco("Arco largo", 12, 100),
-        () -> new Arco("Arco compuesto", 18, 230),
-        () -> new Daga("Daga venenosa", 8, 70)
+        () -> new Espada("Espada de hierro", 10, 50),
+        () -> new Espada("Espada de acero", 16, 80),
+        () -> new Arco("Arco largo", 14, 50),
+        () -> new Arco("Arco compuesto", 18, 100),
+        // Las armas del menú de inicio también se pueden comprar (la que elegiste al empezar no se ofrece)
+        () -> new Arco("Arco Reishi", 12, 40),
+        () -> new Katana("Zanpakuto", 16, 100, "Bankai", 1.6, 3),
+        () -> new Espada("Espada de plata", 20, 150)
     );
 
     // Lo que ese héroe puede usar y todavía no tiene
@@ -23,7 +26,7 @@ public class Tienda {
                 .map(Supplier::get)
                 .filter(heroe::puedeUsar)
                 .filter(a -> heroe.getInventario().stream()
-                        .noneMatch(i -> i.getNombre().equals(a.getNombre())))
+                .noneMatch(i -> i.getNombre().equals(a.getNombre())))
                 .toList();
     }
 

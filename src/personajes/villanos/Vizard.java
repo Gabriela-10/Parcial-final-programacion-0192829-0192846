@@ -8,7 +8,7 @@ public class Vizard extends Villano {
     private boolean mascaraPuesta = false;
 
     public Vizard() {
-        super("Vizard", 90, 20, 60, 50, new Espada("Zanpakuto rota", 14, 0));
+        super("Vizard", 70, 16, 60, 50, new Espada("Zanpakuto rota", 10, 0));
     }
 
     @Override
@@ -23,7 +23,7 @@ public class Vizard extends Villano {
     }
 
     @Override
-    public boolean puedeUsar(Arma arma) { return arma instanceof Espada || arma instanceof Daga; }
+    public boolean puedeUsar(Arma arma) { return arma instanceof Espada || arma instanceof Espada; }
 
     @Override
     public String getTipo() { return "Vizard"; }

@@ -10,7 +10,7 @@ public class Partida implements Serializable {
 
     private final Hero heroe;
     private Nivel nivel;
-    private int indice;   // 0..2 = villanos, 3 = boss
+    private int indice;   // 0..n-1 = villanos del nivel, n = boss (si el nivel tiene)
 
     public Partida(Hero heroe) {
         this.heroe = heroe;
@@ -27,12 +27,18 @@ public class Partida implements Serializable {
     // Devuelve false si ya no hay más niveles (juego terminado)
     public boolean avanzar() {
         indice++;
-        if (indice > nivel.getEnemigos().size()) {   // ya venció al boss
-            if (nivel.getNumero() == 5) return false;
+        int totalPeleas = nivel.getEnemigos().size() + (nivel.tieneBoss() ? 1 : 0);
+        if (indice >= totalPeleas) {   // ya terminó todas las peleas del nivel
+            if (nivel.getNumero() == Nivel.TOTAL) return false;
             nivel = Nivel.crear(nivel.getNumero() + 1);
             indice = 0;
         }
         return true;
+    }
+
+    // true cuando toca pelear contra el boss
+    public boolean esBatallaFinal() {
+        return nivel.tieneBoss() && indice >= nivel.getEnemigos().size();
     }
 
     public Hero getHeroe() { return heroe; }

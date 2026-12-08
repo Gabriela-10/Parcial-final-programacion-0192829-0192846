@@ -5,7 +5,7 @@ import personajes.*;
 
 public class Gokumonkyo extends Boss {
     public Gokumonkyo() {
-        super("Gokumonkyo", 450, 30, 400, 350, new Daga("Daga sombría", 14, 0), 4);
+        super("Gokumonkyo", 140, 18, 400, 350, new Arco("Daga sombría", 12, 0), 4);
     }
 
     @Override
@@ -17,7 +17,7 @@ public class Gokumonkyo extends Boss {
     }
 
     @Override
-    public boolean puedeUsar(Arma arma) { return arma instanceof Daga; }
+    public boolean puedeUsar(Arma arma) { return arma instanceof Arco; }
 
     @Override
     public String getTipo() { return "Boss"; }
