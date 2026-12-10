@@ -1,18 +1,52 @@
-## Getting Started
 
-Welcome to the VS Code Java world. Here is a guideline to help you get started to write Java code in Visual Studio Code.
+# Titanlash Arena
 
-## Folder Structure
+Juego de combate por turnos en consola, hecho en Java puro.
 
-The workspace contains two folders by default, where:
+## Problema
+Se busca un videojuego sencillo, sin instalaciones ni librerías externas, que permita jugar partidas cortas, mejorar el equipo y retomar el avance.
 
-- `src`: the folder to maintain sources
-- `lib`: the folder to maintain dependencies
+## Solución propuesta
+El jugador crea un héroe Quincy, elige su arma, combate por turnos, gana presión espiritual y experiencia, compra armas y guarda su partida.
 
-Meanwhile, the compiled output files will be generated in the `bin` folder by default.
+## Integrantes y responsabilidades
+| Integrante | Responsabilidades |
+|---|---|
+| Gabriela Vergel 0192829 | Estructura de carpetas, niveles y forma de combate |
+| Juan Álvarez 0192829 | Personajes, armas y tienda |
 
-> If you want to customize the folder structure, open `.vscode/settings.json` and update the related settings there.
+## Funcionalidades principales
+Nueva partida, combate por turnos, niveles y recompensas, tienda, cambio de arma, pausa, guardado y carga (3 ranuras).
 
-## Dependency Management
+## Arquitectura
+Organización por paquetes: `juego` (interacción, lógica y guardado), `personajes`, `armamento` y `mundos` (modelo). 
 
-The `JAVA PROJECTS` view allows you to manage your dependencies. More details can be found [here](https://github.com/microsoft/vscode-java-dependency#manage-dependencies).
+## Tecnologías
+Java 16 o superior (probado con Java 21), serialización de Java, Git y GitHub.
+
+## Estructura
+```
+src/ App.java, juego/, personajes/, armamento/, mundos/
+```
+
+## Compilar y ejecutar
+PowerShell:
+```
+javac -encoding UTF-8 -d bin (Get-ChildItem -Recurse src -Filter *.java).FullName
+java -cp bin App
+```
+Linux o macOS:
+```
+javac -encoding UTF-8 -d bin $(find src -name "*.java")
+java -cp bin App
+```
+
+## Ejemplo de uso
+`1` (Nueva partida) → nombre `Spiderman` → `3` (Zanpakuto) → `1` (Atacar).
+
+
+## Estado actual
+El juego se puede completar: nivel 1, nivel 2 y batalla final, con tienda, guardado y carga. 
+
+Repositorio: https://github.com/Gabriela-10/Parcial-final-programacion-0192829-0192846
+
